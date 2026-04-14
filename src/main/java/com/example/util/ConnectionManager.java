@@ -46,12 +46,24 @@ public class ConnectionManager {
 
   
 
-    // Singleton para el cliente de Mongo
     public static MongoClient getMongoClient() {
         if (mongoClient == null) {
             MongoDataSource ds = getDataSource();
             if (ds != null) {
                 mongoClient = MongoClients.create(ds.getConnectionString());
+
+                // Registramos el shutdown hook SOLO la primera vez
+                Runtime.getRuntime().addShutdownHook(
+                    new Thread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (mongoClient != null) {
+                                System.out.println("Cerrando MongoClient...");
+                                mongoClient.close();
+                            }
+                        }
+                    })
+                );
             }
         }
         return mongoClient;

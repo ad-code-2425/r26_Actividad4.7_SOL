@@ -12,7 +12,7 @@ import java.util.Scanner;
 public class MainMongo {
     public static void main(String[] args) {
         UserDAO dao = new UserDAOImpl();
-        MongoClient client = ConnectionManager.getMongoClient();
+       MongoClient client = ConnectionManager.getMongoClient();
         MongoDatabase database = client.getDatabase(ConnectionManager.getDataSource().getDatabase());
         Scanner scanner = new Scanner(System.in);
 
