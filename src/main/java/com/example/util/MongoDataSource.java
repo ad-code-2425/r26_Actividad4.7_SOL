@@ -1,4 +1,4 @@
-package com.example.mongo.external.util;
+package com.example.util;
 
 
 

@@ -1,0 +1,29 @@
+<configuration>
+    <!-- 1. Configuración para la Consola -->
+    <!-- Appender para la Consola con COLORES -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- Importante: Activar soporte para colores -->
+        <withJansi>true</withJansi>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %highlight(%-5level) %cyan(%logger{20}) - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- 2. Configuración para el ARCHIVO -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>logs/mongodb-proyecto.log</file> <!-- Nombre del archivo -->
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Nivel de log: INFO para ver conexiones, ERROR para fallos -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT" />
+        <appender-ref ref="FILE" />
+    </root>
+
+    <!-- Silencia el ruido de MongoDB pero deja que avise si algo explota -->
+<logger name="org.mongodb.driver" level="WARN" />
+</configuration>
