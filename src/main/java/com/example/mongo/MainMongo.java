@@ -29,7 +29,9 @@ public class MainMongo {
             System.out.println("8. Mostrar todas las colecciones");
             System.out.println("9. Encontrar usuario por nombre");
             System.out.println("10. Listar usuarios ordenados");
-            System.out.println("11. Salir");
+            System.out.println("11. Obtener número de usuarios");
+            System.out.println("12. Activar todos los usuarios");
+            System.out.println("13. Salir");
             System.out.print("Selecciona una opción: ");
 
             int opcion;
@@ -74,6 +76,12 @@ public class MainMongo {
                     listarUsuariosOrdenados(dao, scanner);
                     break;
                 case 11:
+                    obtenerNumeroUsuarios(dao);
+                    break;
+                case 12:
+                    activarTodosUsuarios(dao);
+                    break;
+                case 13:
                     System.out.println("Saliendo...");
                     scanner.close();
                     return;
@@ -193,6 +201,16 @@ public class MainMongo {
         } else {
             System.out.println("Usuario no encontrado.");
         }
+    }
+
+    private static void obtenerNumeroUsuarios(UserDAO dao) {
+        long cantidad = dao.count();
+        System.out.println("Número de usuarios en la colección: " + cantidad);
+    }
+
+    private static void activarTodosUsuarios(UserDAO dao) {
+        long actualizados = dao.updateActiveAll(true);
+        System.out.println("Se activaron " + actualizados + " usuarios.");
     }
 
     private static void crearColeccion(MongoDatabase database, Scanner scanner) {

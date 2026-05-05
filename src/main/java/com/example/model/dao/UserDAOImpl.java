@@ -81,7 +81,15 @@ public class UserDAOImpl implements UserDAO {
         }
         return users;
     }
+    @Override
+    public long count() {
+        return collection.countDocuments();
+    }
 
+    @Override
+    public long updateActiveAll(boolean active) {
+        return collection.updateMany(new Document(), new Document("$set", new Document("active", active))).getModifiedCount();
+    }
     @Override
     public boolean delete(String id) {
         return collection.deleteOne(eq("_id", id)).getDeletedCount() > 0;

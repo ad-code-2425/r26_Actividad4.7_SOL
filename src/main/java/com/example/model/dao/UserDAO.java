@@ -11,6 +11,8 @@ public interface UserDAO     {
     User findByName(String name);
     List<User> findAll();
     List<User> findAllSorted(String sortBy, boolean ascending);
+    long count();
+    long updateActiveAll(boolean active);
     boolean delete(String id);
     boolean update(User user);
 }
