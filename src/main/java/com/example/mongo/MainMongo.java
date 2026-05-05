@@ -26,7 +26,8 @@ public class MainMongo {
             System.out.println("6. Crear una colección nueva");
             System.out.println("7. Eliminar una colección por nombre");
             System.out.println("8. Mostrar todas las colecciones");
-            System.out.println("9. Salir");
+            System.out.println("9. Encontrar usuario por nombre");
+            System.out.println("10. Salir");
             System.out.print("Selecciona una opción: ");
 
             int opcion;
@@ -65,6 +66,9 @@ public class MainMongo {
                     mostrarColecciones(database);
                     break;
                 case 9:
+                    obtenerUsuarioPorNombre(dao, scanner);
+                    break;
+                case 10:
                     System.out.println("Saliendo...");
                     scanner.close();
                     return;
@@ -103,6 +107,17 @@ public class MainMongo {
         System.out.print("ID del usuario: ");
         String idBuscar = scanner.nextLine();
         User encontrado = dao.findById(idBuscar);
+        if (encontrado != null) {
+            System.out.println("Usuario: " + encontrado.getId() + " - " + encontrado.getName() + " - " + encontrado.getAge());
+        } else {
+            System.out.println("Usuario no encontrado.");
+        }
+    }
+
+    private static void obtenerUsuarioPorNombre(UserDAO dao, Scanner scanner) {
+        System.out.print("Nombre del usuario: ");
+        String nombreBuscar = scanner.nextLine();
+        User encontrado = dao.findByName(nombreBuscar);
         if (encontrado != null) {
             System.out.println("Usuario: " + encontrado.getId() + " - " + encontrado.getName() + " - " + encontrado.getAge());
         } else {

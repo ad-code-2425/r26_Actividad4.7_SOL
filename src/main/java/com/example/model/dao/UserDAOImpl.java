@@ -51,6 +51,15 @@ public class UserDAOImpl implements UserDAO {
     }
 
     @Override
+    public User findByName(String name) {
+        Document doc = collection.find(eq("name", name)).first();
+        if (doc == null) {
+            return null;
+        }
+        return mapDocumentToUser(doc);
+    }
+
+    @Override
     public List<User> findAll() {
         List<User> users = new ArrayList<>();
         for (Document doc : collection.find()) {
