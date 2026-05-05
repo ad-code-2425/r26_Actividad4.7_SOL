@@ -10,6 +10,7 @@ public interface UserDAO     {
     User findById(String id);
     User findByName(String name);
     List<User> findAll();
+    List<User> findAllSorted(String sortBy, boolean ascending);
     boolean delete(String id);
     boolean update(User user);
 }

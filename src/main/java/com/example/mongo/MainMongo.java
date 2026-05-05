@@ -7,6 +7,7 @@ import com.example.util.ConnectionManager;
 import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoDatabase;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class MainMongo {
@@ -27,7 +28,8 @@ public class MainMongo {
             System.out.println("7. Eliminar una colección por nombre");
             System.out.println("8. Mostrar todas las colecciones");
             System.out.println("9. Encontrar usuario por nombre");
-            System.out.println("10. Salir");
+            System.out.println("10. Listar usuarios ordenados");
+            System.out.println("11. Salir");
             System.out.print("Selecciona una opción: ");
 
             int opcion;
@@ -69,6 +71,9 @@ public class MainMongo {
                     obtenerUsuarioPorNombre(dao, scanner);
                     break;
                 case 10:
+                    listarUsuariosOrdenados(dao, scanner);
+                    break;
+                case 11:
                     System.out.println("Saliendo...");
                     scanner.close();
                     return;
@@ -125,6 +130,52 @@ public class MainMongo {
         }
     }
 
+    private static void listarUsuariosOrdenados(UserDAO dao, Scanner scanner) {
+        System.out.println("\nOrdenar por:");
+        System.out.println("1. Nombre");
+        System.out.println("2. Edad");
+        System.out.print("Selecciona una opción: ");
+        
+        int opcionOrden;
+        try {
+            opcionOrden = scanner.nextInt();
+            scanner.nextLine();
+        } catch (Exception e) {
+            System.out.println("Error: Solo se permiten números enteros.");
+            scanner.nextLine();
+            return;
+        }
+        
+        System.out.println("\nOrden:");
+        System.out.println("1. Ascendente");
+        System.out.println("2. Descendente");
+        System.out.print("Selecciona una opción: ");
+        
+        int opcionAscDesc;
+        try {
+            opcionAscDesc = scanner.nextInt();
+            scanner.nextLine();
+        } catch (Exception e) {
+            System.out.println("Error: Solo se permiten números enteros.");
+            scanner.nextLine();
+            return;
+        }
+        
+        String sortBy = (opcionOrden == 1) ? "name" : "age";
+        boolean ascending = (opcionAscDesc == 1);
+        
+        List<User> usuarios = dao.findAllSorted(sortBy, ascending);
+        
+        if (usuarios.isEmpty()) {
+            System.out.println("No hay usuarios en la base de datos.");
+        } else {
+            System.out.println("\nUsuarios:");
+            for (User u : usuarios) {
+                System.out.println(u.getId() + " - " + u.getName() + " - " + u.getAge());
+            }
+        }
+    }
+
     private static void actualizarUsuario(UserDAO dao, Scanner scanner) {
         System.out.print("ID del usuario a actualizar: ");
         String idActualizar = scanner.nextLine();
@@ -147,11 +198,25 @@ public class MainMongo {
     private static void crearColeccion(MongoDatabase database, Scanner scanner) {
         System.out.print("Nombre de la colección a crear: ");
         String colCrear = scanner.nextLine();
-        try {
-            database.createCollection(colCrear);
-            System.out.println("Colección '" + colCrear + "' creada.");
-        } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+        
+        // Comprobar si la colección ya existe
+        boolean existe = false;
+        for (String col : database.listCollectionNames()) {
+            if (col.equals(colCrear)) {
+                existe = true;
+                break;
+            }
+        }
+        
+        if (existe) {
+            System.out.println("Error: La colección '" + colCrear + "' ya existe.");
+        } else {
+            try {
+                database.createCollection(colCrear);
+                System.out.println("Colección '" + colCrear + "' creada.");
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage());
+            }
         }
     }
 

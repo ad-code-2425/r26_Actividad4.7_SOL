@@ -2,19 +2,23 @@ package com.example.model.dao;
 
 
 
-import com.example.util.ConnectionManager;
-import com.example.model.User;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoCollection;
-import com.mongodb.client.MongoDatabase;
-import com.mongodb.client.result.UpdateResult;
-import org.bson.Document;
-import org.bson.types.ObjectId;
+import static com.mongodb.client.model.Filters.eq;
+import static com.mongodb.client.model.Sorts.ascending;
+import static com.mongodb.client.model.Sorts.descending;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static com.mongodb.client.model.Filters.eq;
+import org.bson.Document;
+import org.bson.conversions.Bson;
+import org.bson.types.ObjectId;
+
+import com.example.model.User;
+import com.example.util.ConnectionManager;
+import com.mongodb.client.MongoClient;
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.MongoDatabase;
+import com.mongodb.client.result.UpdateResult;
 
 public class UserDAOImpl implements UserDAO {
 
@@ -63,6 +67,16 @@ public class UserDAOImpl implements UserDAO {
     public List<User> findAll() {
         List<User> users = new ArrayList<>();
         for (Document doc : collection.find()) {
+            users.add(mapDocumentToUser(doc));
+        }
+        return users;
+    }
+
+    @Override
+    public List<User> findAllSorted(String sortBy, boolean ascending) {
+        List<User> users = new ArrayList<>();
+       Bson sortOrder = ascending ? ascending(sortBy) : descending(sortBy);
+        for (Document doc : collection.find().sort(sortOrder)) {
             users.add(mapDocumentToUser(doc));
         }
         return users;
